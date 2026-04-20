@@ -168,48 +168,152 @@
             color: var(--muted);
         }
 
-        .included-wrap { margin-bottom: 48px; }
-        .included-grid {
+        .included-wrap { margin-bottom: 56px; }
+        .included-panel {
+            margin-top: 8px;
+            padding: 48px 44px 44px;
+            background: linear-gradient(165deg, #ffffff 0%, #faf9f6 45%, #f3f6f3 100%);
+            border: 1px solid rgba(44,95,63,0.12);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 12px 40px rgba(26,26,26,0.07);
+        }
+        .included-sub {
+            font-size: 16px;
+            line-height: 1.65;
+            color: var(--muted);
+            max-width: 52ch;
+            margin-top: -8px;
+            margin-bottom: 28px;
+        }
+        .included-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 12px;
+            margin-bottom: 40px;
+        }
+        .included-chip {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #4a5c52;
+            background: rgba(44,95,63,0.08);
+            border: 1px solid rgba(44,95,63,0.12);
+            padding: 10px 14px;
+            border-radius: 999px;
+        }
+        .included-group { margin-bottom: 36px; }
+        .included-group:last-of-type { margin-bottom: 0; }
+        .included-group-title {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--rule);
+            max-width: 420px;
+        }
+        .included-card-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1px;
-            background: var(--rule);
-            margin-top: 28px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
         }
         .included-item {
             background: var(--white);
-            padding: 32px 28px;
+            padding: 28px 26px 30px;
             border-radius: var(--radius-sm);
+            border: 1px solid rgba(216,208,196,0.85);
+            border-top: 3px solid var(--gold);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            transition: box-shadow 0.25s ease, transform 0.25s ease;
+        }
+        .included-item:hover {
+            box-shadow: 0 10px 28px rgba(26,26,26,0.08);
+            transform: translateY(-2px);
         }
         .included-icon {
-            width: 36px; height: 36px;
+            width: 40px; height: 40px;
             background: var(--green-pale);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
+            font-size: 18px;
             margin-bottom: 14px;
             border-radius: var(--radius-sm);
         }
         .included-title {
             font-family: var(--font-serif);
-            font-size: 19px;
-            font-weight: 400;
+            font-size: 21px;
+            font-weight: 500;
             color: var(--dark);
-            margin-bottom: 8px;
+            margin-bottom: 10px;
+            line-height: 1.2;
         }
         .included-desc {
             font-size: 14px;
             font-weight: 400;
             color: var(--muted);
-            line-height: 1.65;
+            line-height: 1.68;
+            max-width: 42ch;
         }
-        .included-summary {
-            margin-top: 24px;
-            font-size: 15px;
-            line-height: 1.75;
-            color: #3f4a43;
-            max-width: 72ch;
+        .included-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 40px;
+            padding-top: 36px;
+            border-top: 1px solid var(--rule);
+        }
+        .included-split-box {
+            padding: 24px 22px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--rule);
+        }
+        .included-split-box--yes {
+            background: rgba(238,244,240,0.65);
+            border-color: rgba(44,95,63,0.15);
+        }
+        .included-split-box--no {
+            background: rgba(247,244,238,0.9);
+            border-color: rgba(184,137,30,0.2);
+        }
+        .included-split-heading {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 14px;
+        }
+        .included-split-box--no .included-split-heading { color: #7a5f18; }
+        .included-split-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .included-split-list li {
+            font-size: 14px;
+            line-height: 1.55;
+            color: #3a433e;
+            padding: 6px 0 6px 18px;
+            position: relative;
+        }
+        .included-split-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.85em;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            opacity: 0.85;
+        }
+        .included-split-box--no .included-split-list li::before {
+            background: var(--muted);
+            opacity: 0.5;
         }
 
         .section { padding: calc(72px + 80px) 80px 100px; max-width: 1100px; margin: 0 auto; }
@@ -349,62 +453,101 @@
         <div id="bannerCancel" class="book-banner book-banner--cancel" role="status"></div>
 
         <p class="eyebrow">Reserve your place</p>
-        <h1 class="section-title">Cape Town, November 2026. <em>Secure checkout.</em></h1>
+        <h1 class="section-title">Cape Town, 15th - 24th November 2026.</h1>
+        <h1 class="section-title"><em>Secure checkout.</em></h1>
         <p class="section-body">Choose a deposit to hold your place, or pay in full (double occupancy). You will be redirected to Stripe to complete payment securely. Flights are not included.</p>
 
         <div class="pay-grid">
             <div class="pay-card">
                 <span class="pay-card-label">Deposit · double occupancy</span>
-                <div class="pay-card-price">$3,400</div>
+                <div class="pay-card-price">$1,700 pp</div>
                 <p class="pay-card-desc">Hold your spot on the November 2026 departure. Balance and final details are handled with our team after booking.</p>
                 <button type="button" class="btn-pay" id="btnDeposit" onclick="startCheckout('deposit', this)">Pay deposit</button>
             </div>
             <div class="pay-card">
                 <span class="pay-card-label">Full payment · double occupancy</span>
-                <div class="pay-card-price">$8,497</div>
+                <div class="pay-card-price">$8,497 pp</div>
                 <p class="pay-card-desc">Full trip price per person at the current published double-occupancy rate. Same inclusions as listed below.</p>
                 <button type="button" class="btn-pay" id="btnFull" onclick="startCheckout('full', this)">Pay in full</button>
             </div>
         </div>
 
-        <p class="book-note">Payments are processed by <strong>Stripe</strong>. You will not enter card details on this site.</p>
-
         <div class="included-wrap">
-            <p class="eyebrow">What's included</p>
-            <h2 class="section-title" style="font-size:clamp(28px,3.5vw,40px);">Everything in the <em>November 2026</em> trip.</h2>
-            <div class="included-grid">
-                <div class="included-item">
-                    <div class="included-icon">🏨</div>
-                    <div class="included-title">Accommodation</div>
-                    <p class="included-desc">Victoria & Alfred Hotel by Newmark, V&A Waterfront. 9 nights in one of Cape Town's finest hotels — steps from the harbour, restaurants, and every daily departure point. No packing and repacking.</p>
+            <div class="included-panel">
+                <p class="eyebrow">What's included</p>
+                <h2 class="section-title" style="font-size:clamp(28px,3.5vw,42px);margin-bottom:14px;">Everything in the <em>November 2026</em> trip.</h2>
+                <p class="included-sub">Per person, double occupancy — what's covered on the 15th–24th November departure. Same inclusions whether you pay a deposit or in full.</p>
+
+                <div class="included-chips" aria-label="Trip highlights">
+                    <span class="included-chip">12 guests max</span>
+                    <span class="included-chip">Single base hotel</span>
+                    <span class="included-chip">Pre-booked tickets</span>
+                    <span class="included-chip">Safari day</span>
+                    <span class="included-chip">Four hosted group dinners</span>
                 </div>
-                <div class="included-item">
-                    <div class="included-icon">🚌</div>
-                    <div class="included-title">Transfers & transport</div>
-                    <p class="included-desc">Airport pickups, private coach throughout, the Aquila safari transfer, and evening transfers on included dinner nights. On free nights the city is yours.</p>
+
+                <div class="included-group">
+                    <h3 class="included-group-title">Handled for you — logistics</h3>
+                    <div class="included-card-grid">
+                        <div class="included-item">
+                            <div class="included-icon">🏨</div>
+                            <div class="included-title">Accommodation</div>
+                            <p class="included-desc">Victoria & Alfred Hotel by Newmark, V&A Waterfront. 9 nights in one of Cape Town's finest hotels — steps from the harbour, restaurants, and every daily departure point. No packing and repacking.</p>
+                        </div>
+                        <div class="included-item">
+                            <div class="included-icon">🚌</div>
+                            <div class="included-title">Transfers & transport</div>
+                            <p class="included-desc">Airport pickups, private coach throughout, the Aquila safari transfer, and evening transfers on included dinner nights. On free nights the city is yours.</p>
+                        </div>
+                        <div class="included-item">
+                            <div class="included-icon">🍳</div>
+                            <div class="included-title">Breakfast</div>
+                            <p class="included-desc">Full breakfast at the hotel every morning, included with your room. Plus the Aquila buffet on safari day.</p>
+                        </div>
+                        <div class="included-item">
+                            <div class="included-icon">🎟</div>
+                            <div class="included-title">Entrance fees</div>
+                            <p class="included-desc">Table Mountain fast-track tickets, Robben Island ferry, Cape Point, Boulders Beach penguins, Aquila — every ticket pre-booked. Nothing to queue for.</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="included-item">
-                    <div class="included-icon">🍳</div>
-                    <div class="included-title">Breakfast</div>
-                    <p class="included-desc">Full breakfast at the hotel every morning, included with your room. Plus the Aquila buffet on safari day.</p>
+
+                <div class="included-group">
+                    <h3 class="included-group-title">Stand-out days</h3>
+                    <div class="included-card-grid">
+                        <div class="included-item">
+                            <div class="included-icon">🦁</div>
+                            <div class="included-title">Safari</div>
+                            <p class="included-desc">Full day at Aquila Private Game Reserve. Welcome drinks on arrival, 3-hour Big Five game drive, buffet lunch. Purpose-built for day trips from Cape Town.</p>
+                        </div>
+                        <div class="included-item">
+                            <div class="included-icon">🍷</div>
+                            <div class="included-title">Winelands</div>
+                            <p class="included-desc">A full Winelands day — garden tour and lunch at Babylonstoren, one of South Africa's most celebrated farms, followed by a tasting at Delaire Graff with mountain views in every direction.</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="included-item">
-                    <div class="included-icon">🦁</div>
-                    <div class="included-title">Safari</div>
-                    <p class="included-desc">Full day at Aquila Private Game Reserve. Welcome drinks on arrival, 3-hour Big Five game drive, buffet lunch. Purpose-built for day trips from Cape Town.</p>
-                </div>
-                <div class="included-item">
-                    <div class="included-icon">🍷</div>
-                    <div class="included-title">Winelands</div>
-                    <p class="included-desc">A full Winelands day — garden tour and lunch at Babylonstoren, one of South Africa's most celebrated farms, followed by a tasting at Delaire Graff with mountain views in every direction.</p>
-                </div>
-                <div class="included-item">
-                    <div class="included-icon">🎟</div>
-                    <div class="included-title">Entrance fees</div>
-                    <p class="included-desc">Table Mountain fast-track tickets, Robben Island ferry, Cape Point, Boulders Beach penguins, Aquila — every ticket pre-booked. Nothing to queue for.</p>
+
+                <div class="included-split">
+                    <div class="included-split-box included-split-box--yes">
+                        <div class="included-split-heading">Also included</div>
+                        <ul class="included-split-list">
+                            <li>Four group dinners and curated dining experiences on the itinerary</li>
+                            <li>Cape Malay cooking class (as seen on Someone Feed Phil)</li>
+                            <li>All items in the categories above including Table Mountain, Robben Island and Boulders Beach</li>
+                            <li>Full written trip details after booking</li>
+                        </ul>
+                    </div>
+                    <div class="included-split-box included-split-box--no">
+                        <div class="included-split-heading">Not included · good to know</div>
+                        <ul class="included-split-list">
+                            <li>Flights</li>
+                            <li>Meals not listed as included on the itinerary</li>
+                            <li>Travel insurance (strongly recommended)</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
-            <p class="included-summary">Also included: all entrance fees as above, <strong>four group dinners</strong>, a <strong>Cape Malay cooking class</strong>, and the experiences described in each category. <strong>Flights are not included.</strong> Solo supplement is available on request. Full written details are provided after enquiry or booking.</p>
         </div>
     </section>
 
