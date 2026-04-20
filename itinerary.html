@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Trip | Go South Africa — 11 Days Cape Town & Safari</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --green: #2C5F3F;
+            --green-mid: #3a7a52;
+            --green-pale: #EEF4F0;
+            --gold: #B8891E;
+            --gold-pale: #F9F3E8;
+            --cream: #F7F4EE;
+            --dark: #1A1A1A;
+            --muted: #6B6B6B;
+            --rule: #D8D0C4;
+            --white: #FFFFFF;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Jost', sans-serif;
+            --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --radius-sm: 8px;
+            --radius-lg: 16px;
+        }
+        body { font-family: var(--font-sans); color: var(--dark); background: var(--cream); scroll-behavior: smooth; }
+
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 0 48px; height: 72px;
+            box-sizing: border-box;
+            background: var(--white);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--rule);
+        }
+        .nav-logo { font-family: var(--font-serif); font-size: 20px; font-weight: 500; text-decoration: none; color: var(--dark); justify-self: start; }
+        .nav-logo span { color: var(--gold); }
+        .nav-links { display: flex; gap: 36px; justify-self: center; }
+        .nav-link { font-size: 14px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--dark); transition: 0.2s; }
+        .nav-link:hover { color: var(--gold); }
+        .nav-link.active { color: var(--green); }
+        .nav-menu-toggle {
+            display: none;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--dark);
+            background: transparent;
+            border: 1px solid var(--rule);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            cursor: pointer;
+        }
+        .nav-cta { font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--white); background: var(--green); border: none; padding: 10px 22px; cursor: pointer; transition: 0.2s; border-radius: var(--radius-sm); justify-self: end; }
+        .nav-cta:hover { background: var(--green-mid); }
+
+        .trip-hero {
+            height: 80vh;
+            min-height: 600px;
+            display: flex; align-items: flex-end;
+            padding: 80px;
+            margin-top: 0;
+            margin-left: 80px;
+            margin-right: 80px;
+            margin-bottom: 0;
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+        }
+        .trip-hero-carousel {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+        .trip-hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1s var(--ease);
+            pointer-events: none;
+        }
+        .trip-hero-slide.active {
+            opacity: 1;
+        }
+        .trip-hero-slide img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+        }
+        .trip-hero-overlay-stack {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+        .trip-hero-dots {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            max-width: 100%;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+        .trip-hero-content { position: relative; max-width: 720px; width: 100%; align-self: flex-start; }
+        .trip-hero-dot {
+            width: 9px;
+            height: 9px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.38);
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+            flex-shrink: 0;
+        }
+        .trip-hero-dot:hover {
+            background: rgba(255,255,255,0.6);
+        }
+        .trip-hero-dot:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+        .trip-hero-dot.active {
+            background: var(--white);
+            transform: scale(1.2);
+        }
+        .trip-hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(26,26,26,0.9) 0%, rgba(26,26,26,0.4) 50%, transparent 100%);
+            border-radius: var(--radius-lg);
+            z-index: 1;
+            pointer-events: none;
+        }
+        .eyebrow {
+            font-size: 11px; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase;
+            color: rgba(184,137,30,0.9); margin-bottom: 16px;
+            display: flex; align-items: center; gap: 16px;
+        }
+        .eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(42px, 5vw, 68px);
+            font-weight: 300;
+            line-height: 1.1;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+        .section-title em { font-style: italic; color: rgba(255,255,255,0.8); }
+        .section-body {
+            font-size: 17px; font-weight: 400; line-height: 1.75;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 40px;
+        }
+        .hero-chips { display: flex; gap: 20px; flex-wrap: wrap; }
+        .trip-hero-after-chips { margin-top: 32px; }
+        .hero-chip {
+            background: rgba(255,255,255,0.08);
+            padding: 14px 20px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: var(--radius-sm);
+        }
+        .hero-chip-label {
+            font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+            color: var(--gold); margin-bottom: 4px;
+        }
+        .hero-chip-value {
+            font-family: var(--font-serif);
+            font-size: 16px;
+            color: var(--white);
+        }
+
+        .day-timeline { padding: 80px; background: var(--white); border-radius: var(--radius-lg); margin: 0 80px 80px; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+        .day-header {
+            display: flex; align-items: baseline; gap: 24px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--rule);
+            transition: border-color 0.2s;
+        }
+        .day-header:hover { border-color: var(--green); }
+        .day-header.open { border-color: var(--green); }
+        .day-num {
+            font-size: 11px; font-weight: 300; letter-spacing: 0.16em; text-transform: uppercase;
+            color: var(--gold); white-space: nowrap; min-width: 60px;
+        }
+        .day-title {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            font-weight: 400;
+            color: var(--dark);
+            flex: 1;
+        }
+        .day-subtitle {
+            font-size: 13px; font-weight: 300; color: var(--muted); font-style: italic;
+        }
+        .day-toggle {
+            font-size: 20px; color: var(--green);
+            transition: transform 0.3s;
+            margin-left: auto;
+        }
+        .day-header.open .day-toggle { transform: rotate(45deg); }
+        .day-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s var(--ease);
+        }
+        .day-body.open { max-height: 3200px; }
+        .day-body-inner {
+            padding: 24px 0 40px 84px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+        .day-highlights { display: flex; flex-direction: column; gap: 22px; }
+        .day-highlight-section { display: flex; flex-direction: column; gap: 10px; }
+        .day-highlight-heading {
+            font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+            color: var(--gold); margin: 0;
+        }
+        .day-highlight-prose p {
+            font-size: 15px; font-weight: 400; color: var(--dark);
+            line-height: 1.68; margin: 0 0 12px;
+        }
+        .day-highlight-prose p:last-child { margin-bottom: 0; }
+        .day-meal {
+            background: var(--cream);
+            padding: 20px;
+            border-left: 3px solid var(--gold);
+            border-radius: var(--radius-sm);
+        }
+        .day-meal-label {
+            font-size: 10px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase;
+            color: var(--gold); margin-bottom: 6px;
+        }
+        .day-meal-name {
+            font-family: var(--font-serif);
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+        .day-meal-desc {
+            font-size: 12px; font-weight: 300; color: var(--muted); line-height: 1.6;
+        }
+
+        .included-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--rule);
+            margin-top: 60px;
+        }
+        .included-item {
+            background: var(--white);
+            padding: 36px 32px;
+            border-radius: var(--radius-sm);
+        }
+        .included-icon {
+            width: 36px; height: 36px;
+            background: var(--green-pale);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px;
+            margin-bottom: 16px;
+            border-radius: var(--radius-sm);
+        }
+        .included-title {
+            font-family: var(--font-serif);
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+        .included-desc {
+            font-size: 15px; font-weight: 400; color: var(--muted); line-height: 1.65;
+        }
+        .itinerary-pricing-note {
+            margin-top: 60px;
+            padding: 44px;
+            background: linear-gradient(135deg, #f7faf8 0%, #edf5f1 100%);
+            border: 1px solid rgba(44,95,63,0.16);
+            border-left: 4px solid var(--green);
+            max-width: 760px;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 10px 28px rgba(26,26,26,0.06);
+        }
+        .pricing-price-row {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .pricing-was {
+            font-size: 15px;
+            font-weight: 400;
+            color: var(--muted);
+            letter-spacing: 0.02em;
+        }
+        .pricing-was s {
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            color: #8a8a8a;
+        }
+        .pricing-headline {
+            font-family: var(--font-serif);
+            font-size: clamp(30px, 4vw, 40px);
+            font-weight: 400;
+            line-height: 1.15;
+            color: var(--dark);
+            margin-bottom: 0;
+        }
+        .pricing-headline .pricing-now-label {
+            display: block;
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 6px;
+        }
+        .pricing-subtext {
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.75;
+            color: #3f4a43;
+            margin-bottom: 0;
+            max-width: 66ch;
+        }
+        .pricing-floor-note {
+            margin: 18px 0 24px;
+            padding: 14px 16px;
+            background: rgba(184,137,30,0.12);
+            border: 1px solid rgba(184,137,30,0.22);
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            line-height: 1.6;
+            color: #5e4b20;
+        }
+        .pricing-floor-note strong {
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-size: 11px;
+            color: #7f6117;
+            margin-right: 6px;
+        }
+        .pricing-cta-row {
+            margin-top: 26px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .pricing-cta-hint {
+            font-size: 12px;
+            color: var(--muted);
+            letter-spacing: 0.04em;
+        }
+
+        .btn-primary {
+            font-size: 12px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase;
+            color: var(--white); background: var(--gold); border: none;
+            padding: 14px 32px; cursor: pointer; transition: all 0.2s;
+            text-decoration: none; display: inline-block;
+        }
+        .btn-primary { border-radius: var(--radius-sm); }
+        .btn-primary:hover { background: #a07618; transform: translateY(-1px); }
+
+        footer {
+            background: var(--dark);
+            padding: 60px 80px 40px;
+        }
+        .footer-top {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 28px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            margin-bottom: 40px;
+        }
+        .footer-logo {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            font-weight: 300;
+            color: var(--white);
+        }
+        .footer-logo span { color: var(--gold); }
+        .footer-tagline {
+            font-size: 13px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.45);
+            margin-top: 8px;
+            max-width: 420px;
+            line-height: 1.5;
+        }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 28px;
+        }
+        .footer-link {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-link:hover { color: #d2a84a; }
+        .footer-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+        }
+        .footer-copy {
+            font-size: 12px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.45);
+            margin: 0;
+        }
+
+        @media (max-width: 900px) {
+            nav {
+                position: sticky;
+                top: 0;
+                grid-template-columns: 1fr auto auto;
+                grid-template-rows: auto auto;
+                height: auto;
+                padding: 12px 20px;
+                gap: 10px;
+                z-index: 1000;
+                background: var(--white);
+                box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            }
+            .nav-logo { grid-column: 1; grid-row: 1; }
+            .nav-menu-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                grid-column: 2;
+                grid-row: 1;
+            }
+            .nav-links {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                justify-self: stretch;
+                width: 100%;
+                display: none;
+                grid-template-columns: 1fr;
+                gap: 8px;
+                padding-top: 12px;
+                border-top: 1px solid var(--rule);
+                margin-top: 0;
+            }
+            nav.mobile-open .nav-links { display: grid; }
+            .nav-link {
+                display: block;
+                text-align: center;
+                padding: 10px 8px;
+                background: var(--cream);
+                border: 1px solid var(--rule);
+                border-radius: var(--radius-sm);
+                color: var(--dark);
+            }
+            .nav-cta {
+                grid-column: 3;
+                grid-row: 1;
+                justify-self: end;
+                width: auto;
+                padding: 12px 16px;
+            }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 12px 16px; }
+            .nav-menu-toggle, .nav-cta { padding: 10px 12px; font-size: 11px; }
+            .trip-hero {
+                margin-left: 0;
+                margin-right: 0;
+                padding: 40px 24px;
+                border-radius: 0;
+                box-shadow: none;
+                height: auto;
+                min-height: min(520px, 88svh);
+            }
+            .trip-hero-carousel,
+            .trip-hero-slide img,
+            .trip-hero::before {
+                border-radius: 0;
+            }
+            .trip-hero-overlay-stack { gap: 20px; }
+            .trip-hero-dots { gap: 7px; }
+            .trip-hero-dot { width: 8px; height: 8px; }
+            .hero-chip { border-radius: 0; }
+            .day-timeline {
+                margin: 0 0 40px;
+                padding: 40px 24px;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            .day-body-inner { grid-template-columns: 1fr; padding-left: 0; }
+            .day-meal { border-radius: 0; }
+            .included-grid { grid-template-columns: 1fr; }
+            .included-item,
+            .included-icon {
+                border-radius: 0;
+            }
+            .itinerary-pricing-note {
+                border-radius: 0 !important;
+                max-width: none !important;
+                margin-left: -24px;
+                margin-right: -24px;
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+            .pricing-floor-note { border-radius: 0; }
+            footer {
+                padding: 48px 24px 32px;
+            }
+            .footer-top { gap: 24px; }
+            .footer-links { gap: 10px 20px; }
+            .footer-link {
+                font-size: 10px;
+                letter-spacing: 0.1em;
+            }
+            .footer-bottom { gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="mainNav">
+        <a href="index.html" class="nav-logo">Go <span>South Africa</span></a>
+        <button class="nav-menu-toggle" type="button" aria-expanded="false" aria-controls="mainNavLinks">Menu</button>
+        <div class="nav-links" id="mainNavLinks">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="itinerary.html" class="nav-link active">The Trip</a>
+            <a href="how.html" class="nav-link">How It Works</a>
+            <a href="about-us.html" class="nav-link">About</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <button class="nav-cta" onclick="openModal()">Enquire Now</button>
+    </nav>
+
+    <div class="trip-hero" id="tripHero">
+        <div class="trip-hero-carousel" id="tripHeroCarousel" aria-label="Trip photo gallery"></div>
+        <div class="trip-hero-overlay-stack">
+            <div class="trip-hero-dots" id="tripHeroDots" role="tablist" aria-label="Choose trip photo"></div>
+            <div class="trip-hero-content">
+                <h1 class="section-title">10 days. Everything planned. <em>Nothing left to chance.</em></h1>
+                <p class="section-body">Table Mountain. The Cape Peninsula. Robben Island. The Winelands. A Big Five safari. Dinner at Cape Town's finest table. All curated by people who've done it many times over.</p>
+                <div class="hero-chips">
+                    <div class="hero-chip">
+                        <div class="hero-chip-label">Dates</div>
+                        <div class="hero-chip-value">15th - 24th November 2026</div>
+                    </div>
+                    <div class="hero-chip">
+                        <div class="hero-chip-label">Group Size</div>
+                        <div class="hero-chip-value">12 max</div>
+                    </div>
+                    <div class="hero-chip">
+                        <div class="hero-chip-label">Base Hotel</div>
+                        <div class="hero-chip-value">Victoria & Alfred by Newmark</div>
+                    </div>
+                </div>
+                <p class="eyebrow trip-hero-after-chips">One trip · Cape Town & Beyond</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="day-timeline">
+        <div style="margin-bottom:48px;">
+            <p class="eyebrow" style="color:var(--gold);">Day by day</p>
+            <h2 class="section-title" style="color:var(--dark);font-size:clamp(32px,4vw,48px);">The full ten days.</h2>
+            <p class="section-body" style="color:var(--muted);max-width:560px;">Click any day to expand. Every meal, every stop, every moment — planned so you don't have to think about it.</p>
+        </div>
+
+        <div id="days-accordion"></div>
+
+        <div style="margin-top:80px;">
+            <p class="eyebrow" style="color:var(--gold);">What's covered</p>
+            <h2 class="section-title" style="color:var(--dark);font-size:clamp(32px,4vw,48px);">Everything you need. <em style="color:var(--gold);">Nothing you don't.</em></h2>
+        </div>
+
+        <div class="included-grid">
+            <div class="included-item">
+                <div class="included-icon">🏨</div>
+                <div class="included-title">Accommodation</div>
+                <p class="included-desc">Victoria & Alfred Hotel by Newmark, V&A Waterfront. 9 nights in one of Cape Town's finest hotels - steps from the harbour, restaurants, and every daily departure point. No packing and repacking.</p>
+            </div>
+            <div class="included-item">
+                <div class="included-icon">🚌</div>
+                <div class="included-title">Transfers & transport</div>
+                <p class="included-desc">Airport pickups, private coach throughout, the Aquila safari transfer, and evening transfers on included dinner nights. On free nights the city is yours.</p>
+            </div>
+            <div class="included-item">
+                <div class="included-icon">🍳</div>
+                <div class="included-title">Breakfast</div>
+                <p class="included-desc">Full breakfast at the hotel every morning, included with your room. Plus the Aquila buffet on safari day.</p>
+            </div>
+            <div class="included-item">
+                <div class="included-icon">🦁</div>
+                <div class="included-title">Safari</div>
+                <p class="included-desc">Full day at Aquila Private Game Reserve. Welcome drinks on arrival, 3-hour Big Five game drive, buffet lunch. Purpose-built for days and trips from Cape Town.</p>
+            </div>
+            <div class="included-item">
+                <div class="included-icon">🍷</div>
+                <div class="included-title">Winelands</div>
+                <p class="included-desc">A full Winelands day — garden tour and lunch at Babylonstoren, one of South Africa's most celebrated farms, followed by a tasting at Delaire Graff with mountain views in every direction.</p>
+            </div>
+            <div class="included-item">
+                <div class="included-icon">🎟</div>
+                <div class="included-title">Entrance fees</div>
+                <p class="included-desc">Table Mountain fast-track tickets, Robben Island ferry, Cape Point, Boulders Beach Penguins, Aquila — every ticket pre-booked, Nothing to queue for.</p>
+            </div>
+        </div>
+
+        <div class="itinerary-pricing-note">
+            <p class="eyebrow" style="color:var(--gold);">Pricing</p>
+            <div class="pricing-price-row">
+                <p class="pricing-was">Early Bird saving of $1,500. Was <s>$9,997</s> per person, double occupancy</p>
+                <h3 class="pricing-headline"><span class="pricing-now-label">Now from</span>$8,497 per person, double occupancy.</h3>
+            </div>
+            <p class="pricing-subtext">Price includes 9 nights accommodation with daily breakfast, all transport, all entrance fees, four group dinners, a Cape Malay cooking class, a full-day Big Five safari, and a Winelands tasting experience. International flights not included. Solo supplement available on request. Full details provided on enquiry.</p>
+            <div class="pricing-cta-row">
+                <button class="btn-primary" onclick="openModal()">Check Availability & Full Pricing</button>
+                <span class="pricing-cta-hint"> • Response within 24 hours</span>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-top">
+            <div>
+                <div class="footer-logo">Go <span>South Africa</span></div>
+                <div class="footer-tagline">Small-group travel, personally curated. Cape Town, November 2026.</div>
+            </div>
+            <div class="footer-links">
+                <a href="itinerary.html" class="footer-link">The Trip</a>
+                <a href="how.html" class="footer-link">How It Works</a>
+                <a href="about-us.html" class="footer-link">About</a>
+                <a href="contact.html" class="footer-link">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copy">© 2026 Go South Africa. All rights reserved.</p>
+            <p class="footer-copy">gsatours.com</p>
+        </div>
+    </footer>
+
+    <script>
+    /** All images from /assets (non-image files excluded) */
+    const tripHeroImages = [
+      ['assets/bo-kaap.png', 'Bo-Kaap Beauty'],
+      ['assets/VAWaterfronGoldenHour.png', 'V&A'],
+      ['assets/camps-bay-coastline2.PNG', 'Camps Bay coastline'],
+      ['assets/capeharbour.webp', 'Cape Town harbour'],
+      ['assets/capewaterfront.webp', 'V&A Waterfront'],
+      ['assets/capewaterfront2.webp', 'Waterfront views'],
+      ['assets/Capetownfromabove.webp', 'Cape Town from above'],
+      ['assets/penguins.avif', 'Penguins'],
+      ['assets/CapeTownSafari.webp', 'Cape Town and safari'],
+      ['assets/Big-5-Sarafi.webp', 'Big Five safari wildlife'],
+      ['assets/Elephant-Safari.avif', 'Elephant on safari'],
+      ['assets/rhino1.webp', 'Rhino'],
+      ['assets/Buffalo.jpg', 'Buffalo'],
+      ['assets/Leopard.jpg', 'Leopard'],
+      ['assets/lion3.webp', 'Lion sighting'],
+      ['assets/Table-Top-Mountain.webp', 'Table Mountain'],
+      ['assets/WineryTours.jpg', 'Cape Winelands vineyards'],
+      ['assets/longstreetcapetown.webp', 'Long Street, Cape Town'],
+    ];
+
+    function initTripHeroCarousel() {
+      var carousel = document.getElementById('tripHeroCarousel');
+      var dotsWrap = document.getElementById('tripHeroDots');
+      if (!carousel || !dotsWrap || !tripHeroImages.length) return;
+
+      tripHeroImages.forEach(function(item, i) {
+        var slide = document.createElement('div');
+        slide.className = 'trip-hero-slide' + (i === 0 ? ' active' : '');
+        slide.setAttribute('aria-hidden', i !== 0 ? 'true' : 'false');
+        var img = document.createElement('img');
+        img.src = item[0];
+        img.alt = item[1];
+        img.loading = i === 0 ? 'eager' : 'lazy';
+        img.decoding = 'async';
+        slide.appendChild(img);
+        carousel.appendChild(slide);
+      });
+
+      var slides = carousel.querySelectorAll('.trip-hero-slide');
+      var index = 0;
+      var dotBtns = [];
+
+      tripHeroImages.forEach(function(item, i) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'trip-hero-dot' + (i === 0 ? ' active' : '');
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+        btn.setAttribute('aria-label', 'Show image ' + (i + 1) + ' of ' + slides.length + ': ' + item[1]);
+        (function(j) {
+          btn.addEventListener('click', function() { show(j); resetTimer(); });
+        })(i);
+        dotsWrap.appendChild(btn);
+        dotBtns.push(btn);
+      });
+
+      var timer;
+      function show(i) {
+        index = (i + slides.length) % slides.length;
+        slides.forEach(function(s, j) {
+          s.classList.toggle('active', j === index);
+          s.setAttribute('aria-hidden', j !== index ? 'true' : 'false');
+        });
+        dotBtns.forEach(function(b, j) {
+          var on = j === index;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+      }
+      function next() { show(index + 1); }
+      function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(next, 6000);
+      }
+
+      var hero = document.getElementById('tripHero');
+      if (hero) {
+        hero.addEventListener('mouseenter', function() { clearInterval(timer); });
+        hero.addEventListener('mouseleave', function() { resetTimer(); });
+      }
+
+      resetTimer();
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /** Each highlight is { title?: string, paragraphs: string[] } */
+    function renderDayHighlights(sections) {
+      if (!sections || !sections.length) return '';
+      return sections.map(function(sec) {
+        var paras = (sec.paragraphs || []).map(function(p) {
+          return '<p>' + escapeHtml(p) + '</p>';
+        }).join('');
+        var title = sec.title
+          ? '<h4 class="day-highlight-heading">' + escapeHtml(sec.title) + '</h4>'
+          : '';
+        return '<div class="day-highlight-section">' + title + '<div class="day-highlight-prose">' + paras + '</div></div>';
+      }).join('');
+    }
+
+    const daysData = [
+      { num: 1, title: "You've Arrived", sub: "Settle in, breathe it in, toast to what's ahead.", highlights: [
+        { title: "Arrival", paragraphs: [
+          "Your transfer is waiting at the airport. Your room at the Victoria & Alfred Hotel is ready — right on the V&A Waterfront, with the harbour outside your window."
+        ] },
+        { title: "Evening", paragraphs: [
+          "Tonight, your first dinner together as a group at Tang, one of Cape Town's most celebrated restaurants. The trip begins here."
+        ] }
+      ], meal: { label: "DINNER included", name: "Tang, V&A Waterfront", desc: "Pan-Asian cuisine, private dining, exceptional cocktails. The perfect first night." } },
+      { num: 2, title: "Table Mountain. Then the Ocean", sub: "The big visual day. Cape Town at its most iconic.", highlights: [
+        { title: "Morning", paragraphs: [
+          "Table Mountain — one of the great views in the world. We take the fast-track cable car so you're not standing in a queue."
+        ] },
+        { title: "Afternoon", paragraphs: [
+          "The afternoon belongs to Camps Bay: the Atlantic Seaboard, the beach, the strip."
+        ] },
+        { title: "Evening", paragraphs: [
+          "Dinner with the mountain still behind you — seafood and theatre at The Codfather."
+        ] }
+      ], meal: { label: "DINNER  included", name: "The Codfather", desc: "Lunch in historic garden terraces above Camps Bay. Dinner at Cape Town's most theatrical seafood institution." } },
+      { num: 3, title: "The long way round The Cape", sub: "One of the great coastal drives on earth. All day.", highlights: [
+        { title: "The drive", paragraphs: [
+          "A full day on the Cape Peninsula — one of the most dramatic coastal drives anywhere on earth. Chapman's Peak unfurls beside you; Cape Point marks where two oceans meet at the southwesternmost tip of Africa."
+        ] },
+        { title: "Boulders & lunch", paragraphs: [
+          "At Boulders Beach, thousands of African penguins have claimed a stretch of coastline entirely for themselves. Lunch by the harbour in Simon's Town."
+        ] },
+        { title: "Return", paragraphs: [
+          "Back to the hotel as the sun goes down, the peninsula still in your bones."
+        ] }
+      ], meal: { label: "LUNCH Recommendation", name: "The Lookout, Hout Bay", desc: "Seafood on the deck over Hout Bay harbour. Fish, calamari, cold local wine. One of the best casual meals on the Peninsula." } },
+      { num: 4, title: "One of the most important places you'll ever visit", sub: "History in the morning, Relaxation in the afternoon.", highlights: [
+        { title: "Robben Island", paragraphs: [
+          "The island sits in the middle of Table Bay, visible from the hotel. The ferry takes thirty minutes. The tour is led by a former political prisoner.",
+          "You'll spend the morning there — in the courtyard, in the corridors, standing outside the cell where Nelson Mandela spent eighteen years."
+        ] },
+        { title: "Afternoon", paragraphs: [
+          "The afternoon is yours. Some things need a little quiet after."
+        ] },
+        { title: "Dinner", paragraphs: [
+          "That evening in Constantia: Beau Constantia's Protea Pod — intimate, spectacular, perched above the vineyards."
+        ] }
+      ], meal: { label: "DINNER included", name: "Beau Constantia, Constantia Valley", desc: "Chef Ivor Jones, perched above the Constantia Valley. Creative modern cuisine, private Protea Pod for the group." } },
+      { num: 5, title: "Into Bo-Kaap. Into the Kitchen", sub: "Beauty in the Morning. Cook lunch. Eat together.", highlights: [
+        { title: "Bo-Kaap", paragraphs: [
+          "One of Cape Town's oldest and most photographed neighbourhoods — cobblestones, painted houses, and centuries of Cape Malay heritage."
+        ] },
+        { title: "Faeeza's kitchen", paragraphs: [
+          "Then Faeeza's Home Kitchen, where Auntie Faeeza — the most famous cook in the neighbourhood, as seen on Netflix — teaches you how to make the food that has fed this community for generations.",
+          "Chicken curry, roti, samoosas, koesisters. You eat what you cook. You leave with the recipes."
+        ] }
+      ], meal: { label: "LUNCH Included", name: "Cape Malay Cooking Class as seen on 'Somebody Feed Phil'", desc: "A feast you cooked yourself. The best kind." } },
+      { num: 6, title: "A Day in the Winelands", sub: "A full day in South Africa's wine heartland.", highlights: [
+        { title: "The setting", paragraphs: [
+          "An hour from Cape Town, the landscape changes completely. Stellenbosch: mountains, vineyards, Cape Dutch architecture, and wines that hold their own beside the best of Europe."
+        ] },
+        { title: "Babylonstoren", paragraphs: [
+          "The day begins at Babylonstoren — one of the most beautiful farms in South Africa. A guided garden tour through 3.5 hectares of cultivated land, followed by lunch at Babel restaurant and a wine tasting on the estate."
+        ] },
+        { title: "Delaire Graff", paragraphs: [
+          "The afternoon ends at Delaire Graff, where the tasting room looks out over one of the most spectacular views in the Cape Winelands."
+        ] }
+      ], meal: { label: "LUNCH", name: "Delaire Graff Estate", desc: "Contemporary SA cuisine surrounded by world-class art. One of the best views in the country." } },
+      { num: 7, title: "Yours", sub: "No agenda. The city opens up.", highlights: [
+        { paragraphs: [
+          "No agenda today. Cape Town rewards the people who wander.",
+          "Some guests visit Kirstenbosch Botanical Gardens. Some take a helicopter over the Peninsula. Some find a restaurant they want to return to. Some sit on the hotel terrace and look at the mountain. Whatever this day becomes, it's yours."
+        ] }
+      ], meal: { label: "DINNER Recommendation", name: "Harbour House", desc: "A staple of the V&A Waterfront. Relaxed evening at your pace." } },
+      { num: 8, title: "Two hours from the hotel. A different World", sub: "See the Big 5 up close", highlights: [
+        { title: "Aquila", paragraphs: [
+          "The Karoo begins where Cape Town ends. Aquila Private Game Reserve sits in the middle of it — A Big Five reserve purpose-built for day trips from the city.",
+          "Welcome drinks on arrival, buffet lunch, then a two-to-three hour game drive: lions, elephants, rhinos, buffalos, leopards. Back to Cape Town by early evening."
+        ] }
+      ], meal: { label: "LUNCH Included", name: "Aquila Private Game Reserve — buffet", desc: "Hot buffet on the reserve. Casual, generous. Time to compare sightings." } },
+      { num: 9, title: "The last night. Done Properly", sub: "One last sunset. One last extraordinary meal", highlights: [
+        { title: "Silo sunset", paragraphs: [
+          "The evening begins at the Silo Hotel — the most architecturally striking building on the waterfront, built into a grain elevator above the V&A. The rooftop bar looks out over the harbour and Table Mountain as the sun goes down."
+        ] },
+        { title: "Fyn", paragraphs: [
+          "From there, dinner at Fyn. Ranked among the world's 100 best restaurants, Fyn's tasting menu is one of the most precise and considered meals you'll have anywhere. A fitting way to close a trip like this."
+        ] }
+      ], meal: { label: "FAREWELL DINNER Included", name: "Fyn Restaurant, Cape Town", desc: "Modern South African fine dining. Chef Peter Tempelhoff. Fyn means 'fine' in Afrikaans — he means it." } },
+      { num: 10, title: "Until next time", sub: "Departure day.", highlights: [
+        { paragraphs: [
+          "Breakfast together one last time. Then your transfer to the airport whenever you need it.",
+          "Cape Town has a way of making people immediately start planning their return. You've been warned."
+        ] }
+      ], meal: { label: "BREAKFAST", name: "Victoria & Alfred Hotel", desc: "Final meal together before checkout and your included transfer to the airport." } }
+    ];
+
+    function buildAccordion() {
+      const container = document.getElementById('days-accordion');
+      if (!container) return;
+      container.innerHTML = daysData.map((d, i) => `
+        <div>
+          <div class="day-header" onclick="toggleDay(${i})" id="dh-${i}">
+            <span class="day-num">Day ${d.num}</span>
+            <span class="day-title">${escapeHtml(d.title)}</span>
+            <span class="day-toggle">+</span>
+          </div>
+          <div class="day-body" id="db-${i}">
+            <div class="day-body-inner">
+              <div class="day-highlights">
+                ${d.sub ? `<p style="font-size:11px;font-weight:300;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">${escapeHtml(d.sub)}</p>` : ''}
+                ${renderDayHighlights(d.highlights)}
+              </div>
+              ${d.meal ? `<div class="day-meal">
+                <div class="day-meal-label">${escapeHtml(d.meal.label)}</div>
+                <div class="day-meal-name">${escapeHtml(d.meal.name)}</div>
+                <div class="day-meal-desc">${escapeHtml(d.meal.desc)}</div>
+              </div>` : '<div></div>'}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleDay(i) {
+      const header = document.getElementById('dh-' + i);
+      const body = document.getElementById('db-' + i);
+      const isOpen = body.classList.contains('open');
+      document.querySelectorAll('.day-body').forEach(b => b.classList.remove('open'));
+      document.querySelectorAll('.day-header').forEach(h => h.classList.remove('open'));
+      if (!isOpen) {
+        body.classList.add('open');
+        header.classList.add('open');
+      }
+    }
+
+    function openModal() {
+      window._klOnsite = window._klOnsite || [];
+      window._klOnsite.push(['openForm', 'RaiRSq']);
+    }
+
+    const nav = document.getElementById('mainNav');
+    const menuToggle = nav ? nav.querySelector('.nav-menu-toggle') : null;
+    const navLinks = nav ? nav.querySelectorAll('.nav-links .nav-link') : [];
+
+    if (nav && menuToggle) {
+      menuToggle.addEventListener('click', function() {
+        const isOpen = nav.classList.toggle('mobile-open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.textContent = isOpen ? 'Close' : 'Menu';
+      });
+
+      navLinks.forEach(function(link) {
+        link.addEventListener('click', function() {
+          if (window.innerWidth <= 900) {
+            nav.classList.remove('mobile-open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.textContent = 'Menu';
+          }
+        });
+      });
+
+      window.addEventListener('resize', function() {
+        if (window.innerWidth > 900) {
+          nav.classList.remove('mobile-open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.textContent = 'Menu';
+        }
+      });
+    }
+
+    initTripHeroCarousel();
+    buildAccordion();
+    </script>
+    <script async type='text/javascript' src='https://static.klaviyo.com/onsite/js/Yw7cUD/klaviyo.js?company_id=Yw7cUD'></script>
+    <script type="text/javascript">
+      //Initialize Klaviyo object on page load
+      !function(){if(!window.klaviyo){window._klOnsite=window._klOnsite||[];try{window.klaviyo=new Proxy({},{get:function(n,i){return"push"===i?function(){var n;(n=window._klOnsite).push.apply(n,arguments)}:function(){for(var n=arguments.length,o=new Array(n),w=0;w<n;w++)o[w]=arguments[w];var t="function"==typeof o[o.length-1]?o.pop():void 0,e=new Promise((function(n){window._klOnsite.push([i].concat(o,[function(i){t&&t(i),n(i)}]))}));return e}}})}catch(n){window.klaviyo=window.klaviyo||[],window.klaviyo.push=function(){var n;(n=window._klOnsite).push.apply(n,arguments)}}}}();
+    </script>
+</body>
+</html>

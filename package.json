@@ -1,0 +1,8 @@
+{
+  "name": "go-south-africa-site",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "stripe": "^17.5.0"
+  }
+}

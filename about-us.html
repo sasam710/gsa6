@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Go South Africa</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --green: #2C5F3F;
+            --green-mid: #3a7a52;
+            --gold: #B8891E;
+            --gold-pale: #F9F3E8;
+            --cream: #F7F4EE;
+            --dark: #1A1A1A;
+            --muted: #6B6B6B;
+            --rule: #D8D0C4;
+            --white: #FFFFFF;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Jost', sans-serif;
+            --radius-sm: 8px;
+            --radius-lg: 16px;
+        }
+        body { font-family: var(--font-sans); color: var(--dark); background: var(--cream); scroll-behavior: smooth; }
+
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 0 48px; height: 72px;
+            box-sizing: border-box;
+            background: var(--white);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--rule);
+        }
+        .nav-logo { font-family: var(--font-serif); font-size: 20px; font-weight: 500; text-decoration: none; color: var(--dark); justify-self: start; }
+        .nav-logo span { color: var(--gold); }
+        .nav-links { display: flex; gap: 36px; justify-self: center; }
+        .nav-link { font-size: 14px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--dark); transition: 0.2s; }
+        .nav-link:hover { color: var(--gold); }
+        .nav-link.active { color: var(--green); }
+        .nav-menu-toggle {
+            display: none;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--dark);
+            background: transparent;
+            border: 1px solid var(--rule);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            cursor: pointer;
+        }
+        .nav-cta { font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--white); background: var(--green); border: none; padding: 10px 22px; cursor: pointer; transition: 0.2s; border-radius: var(--radius-sm); justify-self: end; }
+        .nav-cta:hover { background: var(--green-mid); }
+
+        .about-hero {
+            height: 60vh;
+            min-height: 480px;
+            display: flex; align-items: center;
+            padding: 80px;
+            margin: 0 80px 0;
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+        }
+        .about-hero-img {
+            position: absolute; inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.92;
+            filter: brightness(1.2) saturate(1.06);
+            border-radius: var(--radius-lg);
+        }
+        .about-hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(26,26,26,0.64) 0%, rgba(44,95,63,0.34) 100%);
+            border-radius: var(--radius-lg);
+            z-index: 1;
+        }
+        .about-hero-eyebrow-follow { margin-top: 32px; }
+        .eyebrow {
+            font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+            color: rgba(184,137,30,0.9); margin-bottom: 16px;
+            display: flex; align-items: center; gap: 16px;
+        }
+        .eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(40px, 5vw, 64px);
+            font-weight: 400;
+            line-height: 1.1;
+            color: var(--white);
+        }
+        .section-title em { font-style: italic; color: var(--gold); }
+
+        .about-content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: start;
+            padding: 100px 80px;
+        }
+        .about-text p {
+            font-size: 17px;
+            font-weight: 400;
+            line-height: 1.8;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+        .about-text p strong {
+            color: var(--dark);
+            font-weight: 400;
+        }
+        .about-stat-stack {
+            display: flex; flex-direction: column; gap: 1px;
+            background: var(--rule);
+            position: sticky;
+            top: 96px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+        .about-stat {
+            background: var(--white);
+            padding: 32px;
+        }
+        .about-stat:first-child { border-top: 3px solid var(--green); }
+        .about-stat-num {
+            font-family: var(--font-serif);
+            font-size: 48px;
+            font-weight: 300;
+            color: var(--green);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        .about-stat-label {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .pull-quote {
+            text-align: center;
+            padding: 80px 80px;
+            background: var(--green);
+            border-radius: var(--radius-lg);
+            margin: 0 80px;
+        }
+        .pull-quote blockquote {
+            font-family: var(--font-serif);
+            font-size: clamp(26px, 3.5vw, 44px);
+            font-weight: 400;
+            font-style: italic;
+            color: var(--white);
+            line-height: 1.35;
+            max-width: 800px;
+            margin: 0 auto 24px;
+        }
+        .pull-quote cite {
+            font-size: 12px;
+            font-weight: 300;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+            font-style: normal;
+        }
+
+        .btn-primary {
+            font-size: 12px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase;
+            color: var(--white); background: var(--gold); border: none;
+            padding: 14px 32px; cursor: pointer; transition: all 0.2s;
+            text-decoration: none; display: inline-block;
+        }
+        .btn-primary { border-radius: var(--radius-sm); }
+        .btn-primary:hover { background: #a07618; transform: translateY(-1px); }
+
+        footer {
+            background: var(--dark);
+            padding: 60px 80px 40px;
+        }
+        .footer-top {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 28px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            margin-bottom: 40px;
+        }
+        .footer-logo { font-family: var(--font-serif); font-size: 24px; font-weight: 300; color: var(--white); }
+        .footer-logo span { color: var(--gold); }
+        .footer-tagline {
+            font-size: 13px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.45);
+            margin-top: 8px;
+            max-width: 420px;
+            line-height: 1.5;
+        }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 28px;
+        }
+        .footer-link {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-link:hover { color: #d2a84a; }
+        .footer-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+        }
+        .footer-copy {
+            font-size: 12px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.45);
+            margin: 0;
+        }
+
+        @media (max-width: 900px) {
+            .about-content-grid { grid-template-columns: 1fr; }
+            .about-stat-stack { position: static; }
+            nav {
+                position: sticky;
+                top: 0;
+                grid-template-columns: 1fr auto auto;
+                grid-template-rows: auto auto;
+                height: auto;
+                padding: 12px 20px;
+                gap: 10px;
+                z-index: 1000;
+                background: var(--white);
+                box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            }
+            .nav-logo { grid-column: 1; grid-row: 1; }
+            .nav-menu-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                grid-column: 2;
+                grid-row: 1;
+            }
+            .nav-links {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                justify-self: stretch;
+                width: 100%;
+                display: none;
+                grid-template-columns: 1fr;
+                gap: 8px;
+                padding-top: 12px;
+                border-top: 1px solid var(--rule);
+                margin-top: 0;
+            }
+            nav.mobile-open .nav-links { display: grid; }
+            .nav-link {
+                display: block;
+                text-align: center;
+                padding: 10px 8px;
+                background: var(--cream);
+                border: 1px solid var(--rule);
+                border-radius: var(--radius-sm);
+                color: var(--dark);
+            }
+            .nav-cta {
+                grid-column: 3;
+                grid-row: 1;
+                justify-self: end;
+                width: auto;
+                padding: 12px 16px;
+            }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 12px 16px; }
+            .nav-menu-toggle, .nav-cta { padding: 10px 12px; font-size: 11px; }
+            .about-hero { margin: 0; padding: 40px 24px; border-radius: 0; }
+            .about-hero-img,
+            .about-hero::before { border-radius: 0; }
+            .about-content-grid, .pull-quote { padding: 40px 24px; }
+            .pull-quote { margin: 0 24px; }
+            .about-cta-wrap { padding: 64px 10px !important; }
+            .about-cta-card {
+                max-width: none !important;
+                width: 100%;
+                padding: 36px 20px !important;
+            }
+            .about-cta-inner { max-width: none !important; }
+            footer { padding: 48px 24px 32px; }
+            .footer-top { gap: 24px; }
+            .footer-links { gap: 10px 20px; }
+            .footer-link {
+                font-size: 10px;
+                letter-spacing: 0.1em;
+            }
+            .footer-bottom { gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="mainNav">
+        <a href="index.html" class="nav-logo">Go <span>South Africa</span></a>
+        <button class="nav-menu-toggle" type="button" aria-expanded="false" aria-controls="mainNavLinks">Menu</button>
+        <div class="nav-links" id="mainNavLinks">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="itinerary.html" class="nav-link">The Trip</a>
+            <a href="how.html" class="nav-link">How It Works</a>
+            <a href="about-us.html" class="nav-link active">About</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <button class="nav-cta" onclick="openModal()">Enquire Now</button>
+    </nav>
+
+    <div class="about-hero">
+        <img src="assets/capewaterfront.webp?auto=format&fit=crop&w=1920&q=80" class="about-hero-img" alt="South African landscape">
+        <div style="position:relative;z-index:2;max-width:680px;">
+            <h1 class="section-title">We went once. <em>Then we couldn't stop.</em></h1>
+            <p class="eyebrow about-hero-eyebrow-follow">Our story</p>
+        </div>
+    </div>
+
+    <section>
+        <div class="about-content-grid">
+            <div class="about-text">
+                <p>Go South Africa is a family business — in the most literal sense. <strong>One family, one destination, And the inability to stop going back.</strong></p>
+                <p>It started with one trip. We went the way most people do — curious, a little nervous, not quite sure what to expect. We came home and immediately started talking about going again. Then we went again. We brought the whole family. We went back after that. Somewhere along the way it stopped being a trip and started being the place we keep choosing over everywhere else — and eventually someone said out loud that we should probably just start a company.</p>
+                <p><strong>Go South Africa exists because Cape Town is one of the most extraordinary places on earth</strong> — and because the people who want to visit most are often the ones with the least guidance on how to do it well. We've done the work so you don't have to. Now we'd like to take you.</p>
+                <p>We've done the planning — the real kind, not the brochure kind. We know which Table Mountain queue to skip. We know the right table at Fyn and the right time to leave for the Winelands. We know that Robben Island takes something out of you, and that the afternoon after it should be free. We know that the Aquila safari is worth the early start — and that an early night the day before is worth it.</p>
+                <p>Between our team, we've visited over 70 countries. We keep coming back to one. <strong>That's the whole pitch.</strong></p>
+                <div style="margin-top:32px;padding:28px;background:var(--gold-pale);border-left:4px solid var(--gold);border-radius: var(--radius-sm);">
+                    <p style="font-family:var(--font-serif);font-size:22px;font-weight:500;font-style:italic;color:var(--dark);line-height:1.4;">"Cape Town isn't just a great trip. It's the one you tell people about for the rest of your life."</p>
+                </div>
+            </div>
+            <div class="about-stat-stack">
+                <div class="about-stat">
+                    <div class="about-stat-num">70+</div>
+                    <div class="about-stat-label">Countries visited between us</div>
+                </div>
+                <div class="about-stat">
+                    <div class="about-stat-num">15+</div>
+                    <div class="about-stat-label">Years of travel between us</div>
+                </div>
+                <div class="about-stat">
+                    <div class="about-stat-num">1</div>
+                    <div class="about-stat-label">Destination we keep choosing</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="pull-quote">
+        <blockquote>"We didn't plan to become a travel company. We just kept going back — and eventually our friends ran out of excuses."</blockquote>
+        <cite>— Go South Africa</cite>
+    </div>
+
+    <section class="about-cta-wrap" style="text-align:center;padding:100px 80px;background:var(--cream);">
+        <div class="about-cta-card" style="background:var(--white);padding:60px;border-radius:var(--radius-lg);max-width:720px;margin:0 auto;box-shadow:0 4px 24px rgba(0,0,0,0.06);">
+        <div class="about-cta-inner" style="max-width:560px;margin:0 auto;">
+            <p class="eyebrow" style="justify-content:center;color:var(--gold);">Ready to come with us?</p>
+            <h2 class="section-title" style="text-align:center;color:var(--dark);font-size:clamp(32px,4vw,48px);margin-bottom:16px;">15th - 24th November 2026. <em style="color:var(--gold);">Limited places.</em></h2>
+            <p style="font-size:16px;font-weight:300;line-height:1.75;color:var(--muted);margin-bottom:32px;">The group fills from our network first. If you found us through family, a friend, or the shuttle — you're in exactly the right place.            </p>
+            <button class="btn-primary" onclick="openModal()">Register Your Interest</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-top">
+            <div>
+                <div class="footer-logo">Go <span>South Africa</span></div>
+                <div class="footer-tagline">Small-group travel, personally curated. Cape Town, November 2026.</div>
+            </div>
+            <div class="footer-links">
+                <a href="itinerary.html" class="footer-link">The Trip</a>
+                <a href="how.html" class="footer-link">How It Works</a>
+                <a href="about-us.html" class="footer-link">About</a>
+                <a href="contact.html" class="footer-link">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copy">© 2026 Go South Africa. All rights reserved.</p>
+            <p class="footer-copy">gsatours.com</p>
+        </div>
+    </footer>
+
+    <script>
+    function openModal() {
+        window._klOnsite = window._klOnsite || [];
+        window._klOnsite.push(['openForm', 'RaiRSq']);
+    }
+
+    const nav = document.getElementById('mainNav');
+    const menuToggle = nav ? nav.querySelector('.nav-menu-toggle') : null;
+    const navLinks = nav ? nav.querySelectorAll('.nav-links .nav-link') : [];
+
+    if (nav && menuToggle) {
+        menuToggle.addEventListener('click', function() {
+            const isOpen = nav.classList.toggle('mobile-open');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+            menuToggle.textContent = isOpen ? 'Close' : 'Menu';
+        });
+
+        navLinks.forEach(function(link) {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 900) {
+                    nav.classList.remove('mobile-open');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                    menuToggle.textContent = 'Menu';
+                }
+            });
+        });
+
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 900) {
+                nav.classList.remove('mobile-open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.textContent = 'Menu';
+            }
+        });
+    }
+    </script>
+    <script async type='text/javascript' src='https://static.klaviyo.com/onsite/js/Yw7cUD/klaviyo.js?company_id=Yw7cUD'></script>
+    <script type="text/javascript">
+      //Initialize Klaviyo object on page load
+      !function(){if(!window.klaviyo){window._klOnsite=window._klOnsite||[];try{window.klaviyo=new Proxy({},{get:function(n,i){return"push"===i?function(){var n;(n=window._klOnsite).push.apply(n,arguments)}:function(){for(var n=arguments.length,o=new Array(n),w=0;w<n;w++)o[w]=arguments[w];var t="function"==typeof o[o.length-1]?o.pop():void 0,e=new Promise((function(n){window._klOnsite.push([i].concat(o,[function(i){t&&t(i),n(i)}]))}));return e}}})}catch(n){window.klaviyo=window.klaviyo||[],window.klaviyo.push=function(){var n;(n=window._klOnsite).push.apply(n,arguments)}}}}();
+    </script>
+</body>
+</html>
